@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBite Café — Smart Food for Your Achievements</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --forest: #2D4A2D;
+    --lime: #A8C E3A;
+    --lime: #A8C83A;
+    --warm: #E8A855;
+    --text: #1A2A1A;
+    --muted: #6B7B6B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,74,45,0.1);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--forest);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--lime); }
+  nav ul { list-style: none; display: flex; gap: 36px; }
+  nav ul li a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--forest); }
+  .nav-cta {
+    background: var(--forest); color: var(--cream) !important;
+    padding: 10px 22px; border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--lime) !important; color: var(--forest) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(168,200,58,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(168,200,58,0.15);
+    border: 1px solid rgba(168,200,58,0.4);
+    padding: 8px 18px; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500; color: var(--forest);
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .hero-badge::before { content: '🌿'; }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--forest);
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  h1 em { font-style: italic; color: var(--lime); }
+
+  .hero-desc {
+    font-size: 1.1rem; color: var(--muted); line-height: 1.7;
+    max-width: 480px; margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 20px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--forest); color: var(--cream);
+    padding: 16px 32px; border-radius: 100px;
+    font-size: 1rem; font-weight: 500; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(45,74,45,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(45,74,45,0.4); }
+  .btn-primary .badge {
+    background: var(--lime); color: var(--forest);
+    padding: 3px 10px; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 700;
+  }
+  .btn-secondary {
+    color: var(--forest); font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; display: flex; align-items: center; gap: 6px;
+    transition: gap 0.2s;
+  }
+  .btn-secondary:hover { gap: 10px; }
+
+  /* HERO visual */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative; animation: fadeIn 1s 0.3s ease both;
+  }
+  .hero-plate {
+    width: 380px; height: 380px; border-radius: 50%;
+    background: linear-gradient(135deg, #e8f5c8 0%, #c8e87c 50%, #a8c83a 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem;
+    box-shadow: 0 20px 60px rgba(45,74,45,0.2), inset 0 0 60px rgba(255,255,255,0.3);
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+  }
+  .kbju-card {
+    position: absolute; right: -30px; top: 40px;
+    background: white; border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    min-width: 160px;
+    animation: float 4s 1s ease-in-out infinite;
+  }
+  .kbju-card .title { font-size: 0.7rem; color: var(--muted); font-weight: 500; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .kbju-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .kbju-row:last-child { margin-bottom: 0; }
+  .kbju-label { font-size: 0.75rem; color: var(--muted); }
+  .kbju-bar { flex: 1; height: 6px; background: #f0f0f0; border-radius: 3px; overflow: hidden; }
+  .kbju-fill { height: 100%; border-radius: 3px; }
+  .kbju-val { font-size: 0.75rem; font-weight: 700; color: var(--forest); }
+
+  .app-card {
+    position: absolute; left: -20px; bottom: 60px;
+    background: var(--forest); border-radius: 16px;
+    padding: 14px 18px; color: var(--cream);
+    box-shadow: 0 10px 40px rgba(45,74,45,0.3);
+    min-width: 150px;
+    animation: float 4s 0.5s ease-in-out infinite;
+  }
+  .app-card .app-title { font-size: 0.7rem; opacity: 0.7; margin-bottom: 4px; }
+  .app-card .app-text { font-size: 0.9rem; font-weight: 600; }
+  .app-card .app-stars { margin-top: 4px; font-size: 0.75rem; color: var(--lime); }
+
+  /* STATS */
+  .stats {
+    background: var(--forest); color: var(--cream);
+    padding: 60px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: var(--lime); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label { font-size: 0.9rem; opacity: 0.7; }
+
+  /* HOW IT WORKS */
+  .section { padding: 100px 60px; }
+  .section-tag {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--lime); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900; color: var(--forest);
+    line-height: 1.15; margin-bottom: 60px;
+    max-width: 500px;
+  }
+
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .step {
+    background: white; border-radius: 24px; padding: 36px;
+    border: 1px solid rgba(45,74,45,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .step::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--forest), var(--lime));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .step:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(45,74,45,0.12); }
+  .step:hover::after { transform: scaleX(1); }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900;
+    color: rgba(168,200,58,0.2); line-height: 1;
+    margin-bottom: 16px;
+  }
+  .step-icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .step h3 { font-size: 1.2rem; font-weight: 600; color: var(--forest); margin-bottom: 12px; }
+  .step p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+  /* MENU */
+  .menu-section { background: white; padding: 100px 60px; }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+  .menu-card {
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid rgba(45,74,45,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .menu-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(45,74,45,0.12); }
+  .menu-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative;
+  }
+  .menu-tag {
+    position: absolute; top: 16px; right: 16px;
+    background: white; padding: 6px 12px; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 600; color: var(--forest);
+  }
+  .menu-body { padding: 24px; }
+  .menu-name { font-weight: 700; font-size: 1.05rem; color: var(--forest); margin-bottom: 8px; }
+  .menu-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+  .menu-kbju {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .macro {
+    background: var(--cream); border-radius: 8px;
+    padding: 6px 10px; text-align: center;
+  }
+  .macro-val { font-size: 0.9rem; font-weight: 700; color: var(--forest); }
+  .macro-label { font-size: 0.65rem; color: var(--muted); }
+  .menu-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .menu-price { font-size: 1.3rem; font-weight: 700; color: var(--forest); }
+  .menu-price span { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+  .btn-add {
+    background: var(--forest); color: var(--cream);
+    border: none; padding: 10px 20px; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    transition: background 0.2s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-add:hover { background: var(--lime); color: var(--forest); }
+
+  /* BENEFITS */
+  .benefits { padding: 100px 60px; }
+  .benefits-grid {
+    display: grid; grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px; align-items: center;
+  }
+  .benefits-list { display: flex; flex-direction: column; gap: 20px; }
+  .benefit {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 24px; background: white; border-radius: 16px;
+    border: 1px solid rgba(45,74,45,0.08);
+    transition: border-color 0.3s;
+  }
+  .benefit:hover { border-color: var(--lime); }
+  .benefit-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--forest), var(--lime));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .benefit h4 { font-size: 1rem; font-weight: 600; color: var(--forest); margin-bottom: 6px; }
+  .benefit p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  .benefits-promo {
+    background: var(--forest); border-radius: 32px;
+    padding: 48px 40px; color: var(--cream); text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .benefits-promo::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(168,200,58,0.15); border-radius: 50%;
+  }
+  .promo-emoji { font-size: 4rem; margin-bottom: 20px; display: block; }
+  .promo-discount {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 900;
+    color: var(--lime); line-height: 1;
+    margin-bottom: 12px;
+  }
+  .promo-text { font-size: 1rem; opacity: 0.8; line-height: 1.6; margin-bottom: 28px; }
+  .promo-code {
+    background: rgba(255,255,255,0.1); border: 2px dashed rgba(168,200,58,0.5);
+    border-radius: 12px; padding: 16px;
+    font-family: monospace; font-size: 1.5rem; font-weight: 700;
+    letter-spacing: 4px; color: var(--lime); margin-bottom: 24px;
+  }
+  .btn-promo {
+    background: var(--lime); color: var(--forest);
+    padding: 16px 32px; border-radius: 100px;
+    font-size: 1rem; font-weight: 700; text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(168,200,58,0.4);
+  }
+  .btn-promo:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(168,200,58,0.5); }
+
+  /* APP */
+  .app-section {
+    background: var(--cream); padding: 100px 60px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .app-mockup {
+    background: var(--forest); border-radius: 40px;
+    padding: 32px 28px;
+    box-shadow: 0 30px 80px rgba(45,74,45,0.3);
+    max-width: 300px; margin: 0 auto;
+  }
+  .app-screen { background: white; border-radius: 24px; padding: 20px; }
+  .app-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .app-greeting { font-size: 1rem; font-weight: 700; color: var(--forest); }
+  .app-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--lime); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .app-goals { background: var(--forest); border-radius: 16px; padding: 16px; margin-bottom: 16px; color: var(--cream); }
+  .app-goals-title { font-size: 0.75rem; opacity: 0.7; margin-bottom: 8px; }
+  .app-progress { display: flex; gap: 8px; margin-bottom: 8px; }
+  .prog-item { flex: 1; text-align: center; }
+  .prog-ring { width: 44px; height: 44px; margin: 0 auto 4px; }
+  .prog-label { font-size: 0.65rem; opacity: 0.7; }
+  
+  .app-menu-title { font-size: 0.85rem; font-weight: 600; color: var(--forest); margin-bottom: 10px; }
+  .app-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px; background: var(--cream); border-radius: 12px;
+    margin-bottom: 8px;
+  }
+  .app-item-emoji { font-size: 1.5rem; }
+  .app-item-info { flex: 1; }
+  .app-item-name { font-size: 0.8rem; font-weight: 600; color: var(--forest); }
+  .app-item-kcal { font-size: 0.7rem; color: var(--muted); }
+  .app-item-price { font-size: 0.85rem; font-weight: 700; color: var(--forest); }
+
+  /* FOOTER */
+  footer {
+    background: var(--text); color: rgba(255,255,255,0.6);
+    padding: 60px; text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900; color: white; margin-bottom: 16px;
+  }
+  footer .footer-logo span { color: var(--lime); }
+  footer .footer-slogan { font-size: 1rem; color: var(--lime); margin-bottom: 24px; }
+  footer p { font-size: 0.85rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    .hero, .app-section { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); padding: 40px 24px; }
+    .section, .menu-section, .benefits { padding: 60px 24px; }
+    .steps, .menu-grid { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Smart<span>Bite</span> Café</div>
+  <ul>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#app">App</a></li>
+    <li><a href="https://t.me/Fresh_bitebot" target="_blank" class="nav-cta">🤖 Order in Telegram →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Natural ingredients, zero added sugar</div>
+    <h1>Smart food for your <em>achievements</em></h1>
+    <p class="hero-desc">Personalized menu with full macro tracking, all-natural ingredients, and effortless ordering through our app. Food as fuel for your brain and body.</p>
+    <div class="hero-actions">
+      <a href="https://t.me/Fresh_bitebot" target="_blank" class="btn-primary">
+        Order in Telegram <span class="badge">−20%</span>
+      </a>
+      <a href="#menu" class="btn-secondary">View menu →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-plate">🥗</div>
+    <div class="kbju-card">
+      <div class="title">Macros per serving</div>
+      <div class="kbju-row">
+        <span class="kbju-label">Calories</span>
+        <div class="kbju-bar"><div class="kbju-fill" style="width:72%;background:#A8C83A"></div></div>
+        <span class="kbju-val">420</span>
+      </div>
+      <div class="kbju-row">
+        <span class="kbju-label">Protein</span>
+        <div class="kbju-bar"><div class="kbju-fill" style="width:85%;background:#2D4A2D"></div></div>
+        <span class="kbju-val">38g</span>
+      </div>
+      <div class="kbju-row">
+        <span class="kbju-label">Fat</span>
+        <div class="kbju-bar"><div class="kbju-fill" style="width:45%;background:#E8A855"></div></div>
+        <span class="kbju-val">14g</span>
+      </div>
+      <div class="kbju-row">
+        <span class="kbju-label">Carbs</span>
+        <div class="kbju-bar"><div class="kbju-fill" style="width:60%;background:#A8C83A"></div></div>
+        <span class="kbju-val">32g</span>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-title">Your order is ready</div>
+      <div class="app-text">Lunch #247 🎉</div>
+      <div class="app-stars">★★★★★ 4.9</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Happy guests per day</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">0g</div>
+    <div class="stat-label">Added sugar</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">40+</div>
+    <div class="stat-label">Menu items</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">15min</div>
+    <div class="stat-label">Average order time</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-tag">How It Works</div>
+  <div class="section-title">Three steps to smarter eating</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">📱</div>
+      <h3>Set up your profile</h3>
+      <p>Tell us your goals — weight loss, muscle gain, or maintenance. The app builds your perfect menu based on your body stats and daily schedule.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">🥗</div>
+      <h3>Choose your meals</h3>
+      <p>Every dish comes with full macro and vitamin breakdowns. Filter by protein, calories, or diet type. No hidden sugar, no preservatives.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🚀</div>
+      <h3>Eat & achieve</h3>
+      <p>We cook fresh for every order. Track your nutrition progress, get actionable insights, and reach your goals faster than ever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-tag">Menu</div>
+  <div class="section-title">Guest favourites</div>
+  <div class="menu-grid">
+
+    <div class="menu-card">
+      <div class="menu-img" style="background:linear-gradient(135deg,#e8f5c8,#c8e87c);">
+        🥗
+        <div class="menu-tag">TOP 🔥</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Power Quinoa Bowl</div>
+        <div class="menu-desc">Quinoa, roasted chicken, avocado, spinach, chia seeds and oil-free lemon dressing.</div>
+        <div class="menu-kbju">
+          <div class="macro"><div class="macro-val">420</div><div class="macro-label">kcal</div></div>
+          <div class="macro"><div class="macro-val">38g</div><div class="macro-label">protein</div></div>
+          <div class="macro"><div class="macro-val">14g</div><div class="macro-label">fat</div></div>
+          <div class="macro"><div class="macro-val">32g</div><div class="macro-label">carbs</div></div>
+        </div>
+        <div class="menu-footer">
+          <div class="menu-price">1 890 ₸ <span>/ serving</span></div>
+          <a href="https://t.me/Fresh_bitebot" target="_blank" class="btn-add">Order →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img" style="background:linear-gradient(135deg,#ffecd2,#fcb69f);">
+        🍳
+        <div class="menu-tag">Breakfast</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">BrainStart Breakfast</div>
+        <div class="menu-desc">Poached eggs, whole-grain toast, ricotta, cherry tomatoes and microgreens. Omega-3 boosted.</div>
+        <div class="menu-kbju">
+          <div class="macro"><div class="macro-val">310</div><div class="macro-label">kcal</div></div>
+          <div class="macro"><div class="macro-val">24g</div><div class="macro-label">protein</div></div>
+          <div class="macro"><div class="macro-val">12g</div><div class="macro-label">fat</div></div>
+          <div class="macro"><div class="macro-val">28g</div><div class="macro-label">carbs</div></div>
+        </div>
+        <div class="menu-footer">
+          <div class="menu-price">1 490 ₸ <span>/ serving</span></div>
+          <a href="https://t.me/Fresh_bitebot" target="_blank" class="btn-add">Order →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-img" style="background:linear-gradient(135deg,#d4f1f4,#75c8c8);">
+        🐟
+        <div class="menu-tag">New ✨</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Omega Salmon Wrap</div>
+        <div class="menu-desc">Sous-vide salmon, cucumber, hummus, spinach in a whole-grain wrap. Rich in Omega-3 and B12.</div>
+        <div class="menu-kbju">
+          <div class="macro"><div class="macro-val">380</div><div class="macro-label">kcal</div></div>
+          <div class="macro"><div class="macro-val">34g</div><div class="macro-label">protein</div></div>
+          <div class="macro"><div class="macro-val">16g</div><div class="macro-label">fat</div></div>
+          <div class="macro"><div class="macro-val">26g</div><div class="macro-label">carbs</div></div>
+        </div>
+        <div class="menu-footer">
+          <div class="menu-price">2 190 ₸ <span>/ serving</span></div>
+          <a href="https://t.me/Fresh_bitebot" target="_blank" class="btn-add">Order →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BENEFITS + PROMO -->
+<section class="benefits" id="promo">
+  <div class="benefits-grid">
+    <div>
+      <div class="section-tag">Why SmartBite</div>
+      <div class="section-title">Food that works for you</div>
+      <div class="benefits-list">
+        <div class="benefit">
+          <div class="benefit-icon">🌿</div>
+          <div>
+            <h4>100% natural ingredients</h4>
+            <p>No added sugar, no flavor enhancers, no preservatives. We source directly from trusted local farmers.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">📊</div>
+          <div>
+            <h4>Precise macro & vitamin tracking</h4>
+            <p>Every dish is calculated by a certified nutritionist. You always know exactly what you're eating and how it helps your goals.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">⚡</div>
+          <div>
+            <h4>More energy & focus</h4>
+            <p>Balanced macros keep your blood sugar stable — no afternoon energy crashes, ever again.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">📱</div>
+          <div>
+            <h4>Order in 60 seconds</h4>
+            <p>Favourite orders, nutrition history, and smart recommendations based on your goals — all in one app.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="benefits-promo">
+      <span class="promo-emoji">🎉</span>
+      <div class="promo-discount">−20%</div>
+      <div class="promo-text">On your first healthy lunch for new guests. Try smart eating risk-free!</div>
+      <div class="promo-code">SMART20</div>
+      <a href="https://t.me/Fresh_bitebot" target="_blank" class="btn-promo">Order in Telegram →</a>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section class="app-section" id="app">
+  <div>
+    <div class="section-tag">Mobile App</div>
+    <div class="section-title">Your nutritionist in your pocket</div>
+    <p style="color:var(--muted);line-height:1.7;margin-bottom:32px;max-width:440px;">Track your nutrition, get personalised recommendations, order your favourite meals, and monitor your progress — all in one app.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="https://t.me/Fresh_bitebot" target="_blank" class="btn-primary" style="font-size:0.9rem;padding:14px 28px;">✈️ Order in Telegram</a>
+    </div>
+  </div>
+  <div class="app-mockup">
+    <div class="app-screen">
+      <div class="app-header">
+        <div>
+          <div style="font-size:0.7rem;color:var(--muted);">Good morning,</div>
+          <div class="app-greeting">Alex 👋</div>
+        </div>
+        <div class="app-avatar">🧑</div>
+      </div>
+      <div class="app-goals">
+        <div class="app-goals-title">TODAY'S PROGRESS</div>
+        <div class="app-progress">
+          <div class="prog-item">
+            <svg class="prog-ring" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#A8C83A" stroke-width="3" stroke-dasharray="113" stroke-dashoffset="40" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+              <text x="22" y="26" text-anchor="middle" fill="white" font-size="9" font-weight="700">64%</text>
+            </svg>
+            <div class="prog-label">Calories</div>
+          </div>
+          <div class="prog-item">
+            <svg class="prog-ring" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#A8C83A" stroke-width="3" stroke-dasharray="113" stroke-dashoffset="22" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+              <text x="22" y="26" text-anchor="middle" fill="white" font-size="9" font-weight="700">80%</text>
+            </svg>
+            <div class="prog-label">Protein</div>
+          </div>
+          <div class="prog-item">
+            <svg class="prog-ring" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#E8A855" stroke-width="3" stroke-dasharray="113" stroke-dashoffset="68" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+              <text x="22" y="26" text-anchor="middle" fill="white" font-size="9" font-weight="700">40%</text>
+            </svg>
+            <div class="prog-label">Fat</div>
+          </div>
+        </div>
+      </div>
+      <div class="app-menu-preview">
+        <div class="app-menu-title">Recommended for you</div>
+        <div class="app-item">
+          <div class="app-item-emoji">🥗</div>
+          <div class="app-item-info">
+            <div class="app-item-name">Power Quinoa Bowl</div>
+            <div class="app-item-kcal">420 kcal · 38g protein</div>
+          </div>
+          <div class="app-item-price">1890₸</div>
+        </div>
+        <div class="app-item">
+          <div class="app-item-emoji">🐟</div>
+          <div class="app-item-info">
+            <div class="app-item-name">Omega Salmon Wrap</div>
+            <div class="app-item-kcal">380 kcal · 34g protein</div>
+          </div>
+          <div class="app-item-price">2190₸</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Smart<span>Bite</span> Café</div>
+  <div class="footer-slogan">Smart food for your achievements!</div>
+  <p>© 2025 SmartBite Café · Natural ingredients · Zero sugar · Macros on every dish</p>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step, .menu-card, .benefit').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
